@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SkillVerse - Accessible, Empowering & Growth-Centric</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="logo">✨ SkillVerse</div>
+    
+    <nav id="nav-menu" class="nav-links">
+      <a href="#hero" class="nav-item" onclick="closeMobileMenu()">🏠 Home</a>
+      <a href="#exchange" class="nav-item" onclick="closeMobileMenu()">🤝 Skill Exchange</a>
+      <a href="#gamification" class="nav-item" onclick="closeMobileMenu()">⭐ Rewards</a>
+      <a href="#feedback" class="nav-item" onclick="closeMobileMenu()">💬 Feedback</a>
+      <a href="#privacy" class="nav-item" onclick="closeMobileMenu()">🔒 Privacy</a>
+    </nav>
+
+    <div class="nav-right">
+      <button id="calm-toggle-btn" class="calm-toggle" onclick="toggleCalmMode()">🧠 Calm</button>
+      <button id="auth-nav-btn" class="btn-auth-nav" onclick="openAuthModal('signin')">Sign In</button>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="badge">✨ Accessible • Empowering • Growth-Centric</div>
+    <h1 class="hero-title">Learn. Share.<br>Grow Together.</h1>
+    <p class="hero-subtitle">
+      A neurodiversity-friendly, predictable platform designed for students and lifelong learners to showcase portfolios, exchange skills collaboratively, and earn badges safely.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="openAuthModal('signup')">Get started free ➔</button>
+      <button class="btn btn-secondary" onclick="scrollToSection('exchange')">Explore Skill Exchange</button>
+    </div>
+  </section>
+
+  <!-- Overview Features Section -->
+  <section id="features" class="features-section">
+    <h2 class="section-title">Everything you need to grow</h2>
+    
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧩</div>
+        <h3>Autism-Friendly Design</h3>
+        <p>Minimalist, low-stimulation visuals designed to prevent sensory overload and ensure ease of focus.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">👥</div>
+        <h3>User Profiles & Portfolios</h3>
+        <p>Showcase verified skills, creative projects, and milestones in a clean personal space.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🤝</div>
+        <h3>Collaborative Skill Exchange</h3>
+        <p>Connect peer-to-peer to teach what you know and learn what you need without pressure.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌟</div>
+        <h3>Gamification & Badges</h3>
+        <p>Stay motivated with collectible stars, milestone badges, and printable achievement certificates.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💬</div>
+        <h3>Constructive Feedback</h3>
+        <p>Structured praise and positive feedback prompts designed to foster encouraging interactions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Strict Privacy Safeguards</h3>
+        <p>Granular profile visibility and secure interaction filters for a protected community experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skill Exchange System -->
+  <section id="exchange" class="section-container">
+    <h2 class="section-title">🤝 Skill Exchange Hub</h2>
+    <p class="section-desc">Offer a skill or request a learning session from community peers.</p>
+    
+    <div class="exchange-box">
+      <form id="exchange-form" onsubmit="handleNewSkillExchange(event)">
+        <div class="form-row">
+          <input type="text" id="exchange-skill" placeholder="Skill (e.g. Python, Graphic Design, Chess)" required />
+          <select id="exchange-type">
+            <option value="Teaching">I want to Teach</option>
+            <option value="Learning">I want to Learn</option>
+          </select>
+          <button type="submit" class="btn btn-primary btn-sm">Post Listing</button>
+        </div>
+      </form>
+
+      <div id="exchange-list" class="exchange-list">
+        <!-- Dynamic skill exchange listings -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Gamification & Rewards Section -->
+  <section id="gamification" class="section-container">
+    <h2 class="section-title">⭐ Rewards & Milestones</h2>
+    <p class="section-desc">Track achievements, gather stars, and unlock badges as you participate.</p>
+
+    <div class="rewards-summary">
+      <div class="reward-stat">
+        <span class="stat-number" id="user-stars">120</span>
+        <span class="stat-label">🌟 Community Stars</span>
+      </div>
+      <div class="reward-stat">
+        <span class="stat-number" id="user-badges-count">3</span>
+        <span class="stat-label">🎖️ Badges Earned</span>
+      </div>
+      <div class="reward-stat">
+        <button class="btn btn-secondary btn-sm" onclick="claimCertificate()">📜 Claim Certificate</button>
+      </div>
+    </div>
+
+    <div class="badge-grid">
+      <div class="badge-card unlocked">
+        <div class="badge-icon">🚀</div>
+        <h4>Explorer</h4>
+        <p>Joined SkillVerse community</p>
+      </div>
+      <div class="badge-card unlocked">
+        <div class="badge-icon">💡</div>
+        <h4>Knowledge Sharer</h4>
+        <p>Created first portfolio project</p>
+      </div>
+      <div class="badge-card unlocked">
+        <div class="badge-icon">🤝</div>
+        <h4>Peer Supporter</h4>
+        <p>Completed 1 skill exchange</p>
+      </div>
+      <div class="badge-card locked" id="mastery-badge">
+        <div class="badge-icon">👑</div>
+        <h4>Skill Master</h4>
+        <p>Earn 200 stars to unlock</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Structured Feedback Mechanism -->
+  <section id="feedback" class="section-container">
+    <h2 class="section-title">💬 Structured Positive Feedback</h2>
+    <p class="section-desc">Share encouraging, constructive notes using guided prompts.</p>
+
+    <div class="feedback-layout">
+      <form class="feedback-form" onsubmit="handleFeedbackSubmit(event)">
+        <label>Recipient Peer</label>
+        <input type="text" id="feedback-peer" placeholder="Peer username or name" required />
+
+        <label>Category of Praise</label>
+        <select id="feedback-category">
+          <option value="Clarity & Patience">🌟 Clarity & Patience</option>
+          <option value="Creative Solution">💡 Creative Solution</option>
+          <option value="Great Collaboration">🤝 Great Collaboration</option>
+          <option value="Inspirational Effort">🌱 Inspirational Effort</option>
+        </select>
+
+        <label>Positive Note</label>
+        <textarea id="feedback-msg" rows="3" placeholder="What did they do well and how did it help you?" required></textarea>
+
+        <button type="submit" class="btn btn-primary btn-sm">Send Praise</button>
+      </form>
+
+      <div id="feedback-feed" class="feedback-feed">
+        <!-- Dynamic Feedback cards -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy & Security Controls -->
+  <section id="privacy" class="section-container">
+    <h2 class="section-title">🔒 Privacy & Safe Space Controls</h2>
+    <p class="section-desc">You are always in control of your data and communication boundaries.</p>
+
+    <div class="privacy-card">
+      <div class="privacy-option">
+        <div>
+          <h4>Public Portfolio Visibility</h4>
+          <p>Allow fellow community members to view your projects and skills.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="priv-portfolio" checked onchange="savePrivacySettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="privacy-option">
+        <div>
+          <h4>Direct Skill Inquiries</h4>
+          <p>Allow registered learners to send direct skill exchange requests.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="priv-messages" checked onchange="savePrivacySettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="privacy-option">
+        <div>
+          <h4>Low-Stimulation Notification Mode</h4>
+          <p>Silence audio alerts and sudden popups to prevent sensory disruptions.</p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="priv-alerts" checked onchange="savePrivacySettings()">
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner Section -->
+  <section class="cta-section">
+    <h2>Ready to redefine your learning journey?</h2>
+    <p>Join a supportive, growth-first community built for all learners.</p>
+    <button class="btn btn-white" onclick="openAuthModal('signup')">Create your profile ➔</button>
+  </section>
+
+  <!-- Auth Modal (Popup) -->
+  <div id="auth-modal" class="modal-overlay hidden" onclick="closeAuthModalOnBg(event)">
+    <div class="modal-card">
+      <button class="close-btn" onclick="closeAuthModal()">✕</button>
+      
+      <!-- Guest Auth Form Container -->
+      <div id="auth-container">
+        <div class="auth-header">
+          <h2>Welcome to SkillVerse</h2>
+          <p>Build your skills. Share your knowledge. Earn rewards.</p>
+        </div>
+
+        <div class="tab-box">
+          <button id="tab-signin" class="tab-btn active" onclick="switchTab('signin')">Sign in</button>
+          <button id="tab-signup" class="tab-btn" onclick="switchTab('signup')">Sign up</button>
+        </div>
+
+        <div id="alert-box" class="alert-box"></div>
+
+        <!-- Sign In Form -->
+        <form id="signin-form" class="auth-form" onsubmit="handleSignIn(event)">
+          <label>Email</label>
+          <input type="email" id="signin-email" required placeholder="Enter your email" />
+
+          <label>Password</label>
+          <input type="password" id="signin-password" required placeholder="Enter password" />
+
+          <button type="submit" class="submit-btn">Sign in</button>
+          <a href="#" class="forgot-link">Forgot your password?</a>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" class="auth-form hidden" onsubmit="handleSignUp(event)">
+          <label>Full name</label>
+          <input type="text" id="signup-name" required placeholder="Your Name" />
+
+          <label>Email</label>
+          <input type="email" id="signup-email" required placeholder="name@example.com" />
+
+          <label>Password</label>
+          <input type="password" id="signup-password" minlength="8" required placeholder="Minimum 8 characters" />
+          <span class="hint-text">Minimum 8 characters</span>
+
+          <button type="submit" class="submit-btn">Create account</button>
+        </form>
+      </div>
+
+      <!-- Logged-in Profile & Portfolio Workspace -->
+      <div id="dashboard-container" class="hidden">
+        <div class="auth-header">
+          <h2 id="welcome-user">Welcome Back!</h2>
+          <p id="user-email-display">user@skillverse.app</p>
+        </div>
+
+        <div class="profile-portfolio-box">
+          <h3>📂 My Portfolio & Projects</h3>
+          <form id="portfolio-form" onsubmit="handleAddProject(event)">
+            <input type="text" id="proj-title" placeholder="Project Name" required />
+            <input type="text" id="proj-desc" placeholder="Brief description / Skill" required />
+            <button type="submit" class="submit-btn" style="margin-top: 8px;">Add to Portfolio</button>
+          </form>
+          <div id="my-projects-list" class="my-projects-list"></div>
+        </div>
+
+        <button class="submit-btn" style="margin-top: 15px;" onclick="handleLogout()">Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
